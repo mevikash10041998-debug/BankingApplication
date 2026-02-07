@@ -1,8 +1,9 @@
 package com.BankingApplication.service;
 
 
+import java.util.List;
+
 import com.BankingApplication.dto.AccountDto;
-import com.BankingApplication.entity.Account;
 
 public interface AccountService { 
 	
@@ -11,6 +12,17 @@ public interface AccountService {
 	abstract AccountDto getAccountById(Long id);
 	
 	abstract AccountDto deposit(Long id, double amount);
+	
+	abstract AccountDto withdrow(Long id, double amount);
+	
+	abstract List<AccountDto> getAllAccount();
+	
+	abstract void DeleteAccount(Long id);
+
+	
+
+
+	
  
 	
 

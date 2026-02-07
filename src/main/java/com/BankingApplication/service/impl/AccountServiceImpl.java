@@ -1,5 +1,8 @@
 package com.BankingApplication.service.impl;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 import org.springframework.stereotype.Service;
 
 import com.BankingApplication.dto.AccountDto;
@@ -56,11 +59,11 @@ public class AccountServiceImpl implements AccountService {
 ////	Yahan deep magic hota hai 
 ////	save() JPA ka method hai
 ////	Hibernate check karta hai:
-////	ID null → INSERT/ by here client id
+////	ID null - INSERT/ by here client id
 ////	SQL internally generate hota hai
 		return AccountMapper.mapToAccountDto(account);
 		//internally
-//		
+//				
 //		public static AccountDto mapToAccountDto (Account account) {
 //		
 //		        AccountDto accountDto = new AccountDto(); 
@@ -79,6 +82,33 @@ public class AccountServiceImpl implements AccountService {
         Account savedAccount = accountRepository.save(account);     //send account to repo 
         
 		return AccountMapper.mapToAccountDto(savedAccount);         //savedAccount convert in dto then return to client
+	}
+	
+	@Override
+	public AccountDto withdrow(Long id, double amount) {
+		Account account = accountRepository.findById(id).orElseThrow(()-> new RuntimeException("Account does not exist"));  //get data data by repo
+
+		if(account.getBalance() < amount) {
+			throw new RuntimeException("Your Account Balance Is Insufficient ");
+		}
+		double toatalBalance = account.getBalance() - amount;     // new amt - db amt = totalBalance
+		account.setBalance(toatalBalance);                        //set totalBalance in account
+		 Account savedAccount = accountRepository.save(account);  //savedAccount convert in dto then return to client
+		
+		
+		return AccountMapper.mapToAccountDto(savedAccount);       //savedAccount convert in dto then return to client
+	}
+	
+	@Override
+	public List<AccountDto> getAllAccount() {
+		return accountRepository.findAll().stream().map((account) ->AccountMapper.mapToAccountDto(account) ).collect(Collectors.toList());
+		
+	}
+	          
+	@Override
+	public void DeleteAccount(Long id) {
+		Account account = accountRepository.findById(id).orElseThrow(()-> new RuntimeException("Account does not exist"));  //get data data by repo
+		accountRepository.delete(account);      
 	}
 	
 	
