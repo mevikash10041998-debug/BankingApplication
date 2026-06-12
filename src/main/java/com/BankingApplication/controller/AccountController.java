@@ -1,8 +1,6 @@
 package com.BankingApplication.controller;
-
 import java.util.List;
 import java.util.Map;
-
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -30,7 +28,7 @@ public class AccountController {
 
 //add account rest-api
 @PostMapping
-public ResponseEntity<AccountDto> addAccount (@RequestBody AccountDto accountDto){
+public ResponseEntity<AccountDto> addAccount(@RequestBody AccountDto accountDto){  
 		System.out.println(accountDto);
 		return new ResponseEntity<>(accountService.createAccount(accountDto),HttpStatus.CREATED);
 	}
@@ -49,7 +47,7 @@ public ResponseEntity<AccountDto> deposit(@PathVariable Long id, @RequestBody  M
 	AccountDto accountDto = accountService.deposit(id, amount);
 	 
 	return ResponseEntity.ok(accountDto);
-	
+	    
 } 
 @PutMapping("/{id}/withdrow")
 public ResponseEntity<AccountDto> withdrow(@PathVariable Long id, @RequestBody  Map<String, Double> request){
@@ -63,8 +61,8 @@ public ResponseEntity<AccountDto> withdrow(@PathVariable Long id, @RequestBody  
 
 @GetMapping
 public ResponseEntity<List<AccountDto>> getAllAccount(){
-	List<AccountDto> accountDto = accountService.getAllAccount();
-	return ResponseEntity.ok(accountDto);
+	 List<AccountDto> accountDto = accountService.getAllAccount();
+	 return ResponseEntity.ok(accountDto);
 	
 }
 

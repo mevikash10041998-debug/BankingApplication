@@ -1,0 +1,118 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    height: 100vh;
+    background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+    color: white;
+    overflow-x: hidden;
+}
+
+/* Animated Background */
+.background {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: radial-gradient(circle at 20% 20%, #00c9ff, transparent),
+                radial-gradient(circle at 80% 80%, #92fe9d, transparent);
+    animation: moveBg 10s infinite alternate;
+    z-index: -1;
+}
+
+@keyframes moveBg {
+    from {transform: translate(0,0);}
+    to {transform: translate(50px, 50px);}
+}
+
+.title {
+    text-align: center;
+    margin: 20px;
+    font-size: 2.5rem;
+    animation: fadeDown 1s ease-in-out;
+}
+
+@keyframes fadeDown {
+    from {opacity: 0; transform: translateY(-30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+
+.container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+/* Glassmorphism Card */
+.card {
+    width: 260px;
+    padding: 20px;
+    border-radius: 20px;
+    backdrop-filter: blur(15px);
+    background: rgba(255,255,255,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    transition: 0.4s;
+    transform-style: preserve-3d;
+}
+
+.card:hover {
+    transform: rotateY(10deg) rotateX(10deg) scale(1.05);
+}
+
+/* Glow Effect */
+.glow {
+    border: 1px solid rgba(255,255,255,0.2);
+}
+
+.full {
+    width: 500px;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+input {
+    width: 100%;
+    padding: 8px;
+    margin: 8px 0;
+    border-radius: 8px;
+    border: none;
+}
+
+/* Neon Button */
+button {
+    width: 100%;
+    padding: 10px;
+    background: linear-gradient(45deg, #00c9ff, #92fe9d);
+    border: none;
+    border-radius: 10px;
+    color: black;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.1);
+    box-shadow: 0 0 15px #00c9ff;
+}
+
+/* Account Cards */
+.account-box {
+    background: rgba(0,0,0,0.4);
+    margin: 10px 0;
+    padding: 10px;
+    border-radius: 10px;
+    animation: fadeUp 0.5s ease-in-out;
+}
+
+@keyframes fadeUp {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+}

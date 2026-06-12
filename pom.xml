@@ -66,6 +66,13 @@
     <artifactId>spring-boot-starter-thymeleaf</artifactId>
 </dependency>
 
+		<dependency>
+			<groupId>com.example</groupId>
+			<artifactId>
+				Enterprise-Employee-Management-REST-API
+			</artifactId>
+			<version>0.0.1-SNAPSHOT</version>
+		</dependency>
 	</dependencies>
 
 	<build>

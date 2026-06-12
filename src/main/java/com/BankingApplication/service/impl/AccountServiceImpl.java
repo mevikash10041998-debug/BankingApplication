@@ -22,7 +22,7 @@ public class AccountServiceImpl implements AccountService {
 	}
 	@Override
 	public AccountDto createAccount(AccountDto accountDto) {
-		
+		 
 		Account account = AccountMapper.mapToAccountDto(accountDto);
 		//internally in mapclass using setters
  		
@@ -56,11 +56,7 @@ public class AccountServiceImpl implements AccountService {
 	@Override
 	public AccountDto getAccountById(Long id) {
 		Account account = accountRepository.findById(id).orElseThrow(()-> new RuntimeException("Account does not exist"));
-////	Yahan deep magic hota hai 
-////	save() JPA ka method hai
-////	Hibernate check karta hai:
-////	ID null - INSERT/ by here client id
-////	SQL internally generate hota hai
+ 
 		return AccountMapper.mapToAccountDto(account);
 		//internally
 //				
